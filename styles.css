@@ -1,0 +1,1467 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO & VARIABLES DE ESTILO YU-GI-OH!
+   ========================================================================== */
+:root {
+    /* Paleta Egipcia / Metálica Dorada */
+    --gold-light: #ffe89c;
+    --gold-main: #d4af37;
+    --gold-dark: #8a6f27;
+    --gold-shadow: #4d3d12;
+    --gold-metallic: linear-gradient(135deg, #ffe89c 0%, #d4af37 40%, #aa841c 70%, #8a6f27 100%);
+
+    /* Fondos Oscuros */
+    --bg-deep: #01060f;
+    --bg-dark-blue: #030d1d;
+    --bg-card: #051329;
+    --border-blue: #0b2247;
+
+    /* Colores del Modelo y Barras Neón */
+    --color-trap: #ff007f;
+    --color-trap-glow: rgba(255, 0, 127, 0.4);
+
+    --color-spell: #00ff88;
+    --color-spell-glow: rgba(0, 255, 136, 0.4);
+
+    --color-normal: #ffcc00;
+    --color-normal-glow: rgba(255, 204, 0, 0.4);
+
+    --color-synchro: #ffffff;
+    --color-synchro-glow: rgba(255, 255, 255, 0.5);
+
+    --color-xyz: #151515;
+    --color-xyz-glow: rgba(192, 192, 192, 0.3);
+
+    --color-fusion: #a800ff;
+    --color-fusion-glow: rgba(168, 0, 255, 0.4);
+
+    --color-link: #0077ff;
+    --color-link-glow: rgba(0, 119, 255, 0.4);
+
+    /* Texturas y Colores de Pergamino */
+    --parchment-bg: radial-gradient(circle, #fcf4db 0%, #ebdca8 100%);
+    --parchment-text: #2f2008;
+    --parchment-border: #8b6826;
+
+    /* Fuentes */
+    --font-ancient: 'Cinzel', serif;
+    --font-modern: 'Outfit', sans-serif;
+
+    /* Transiciones */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ==========================================================================
+   ESTILOS GENERALES Y RESET
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: #ffffff;
+    font-family: var(--font-modern);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor Principal de Tres Columnas */
+.app-container {
+    display: flex;
+    width: 100vw;
+    min-height: 100vh;
+    position: relative;
+    background-color: var(--bg-deep);
+}
+
+/* ==========================================================================
+   COLUMNAS LATERALES: JEROGLÍFICOS EGIPCIOS
+   ========================================================================== */
+.hieroglyph-sidebar {
+    width: 90px;
+    background: linear-gradient(180deg, #020914 0%, #030d1d 50%, #020914 100%);
+    border-right: 3px double var(--gold-main);
+    border-left: 3px double var(--gold-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+.right-sidebar {
+    border-left: 3px double var(--gold-main);
+    border-right: none;
+}
+
+.left-sidebar {
+    border-right: 3px double var(--gold-main);
+    border-left: none;
+}
+
+/* Jeroglífico individual */
+.hieroglyph-svg {
+    width: 45px;
+    height: 45px;
+    fill: var(--gold-dark);
+    opacity: 0.25;
+    transition: all 1s ease;
+    filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0));
+}
+
+.hieroglyph-svg.active-glow {
+    fill: var(--gold-light);
+    opacity: 0.8;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.8));
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   CONTENIDO CENTRAL Y HEADER
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 25px;
+    gap: 15px;
+    overflow-y: auto;
+    position: relative;
+    z-index: 5;
+    background-image: radial-gradient(circle at center, #05142b 0%, #01060f 100%);
+}
+
+/* HEADER DEL JUEGO */
+.app-header {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.logo-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+    position: relative;
+}
+
+/* Logotipos SVG de Yu-Gi-Oh! a los lados */
+.yugioh-official-logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.yugioh-logo-svg {
+    width: 180px;
+    height: 60px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
+    transition: transform var(--transition-fast), filter var(--transition-fast);
+}
+
+.yugioh-logo-svg:hover {
+    transform: scale(1.06);
+    filter: drop-shadow(0 6px 16px rgba(200, 30, 0, 0.6));
+}
+
+/* Grupo central: Banner arriba + Ojo abajo */
+.header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+}
+
+/* Contenedor del centro (Ojo + Banner) */
+.millennium-eye-container {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    align-self: center;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));
+    animation: pulseGlow 3s ease-in-out infinite alternate;
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.millennium-eye-container:hover {
+    transform: rotate(360deg) scale(1.15);
+}
+
+.millennium-eye-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Banner de Título CARD RECOGNIZER */
+.title-banner {
+    background: linear-gradient(180deg, #092042 0%, #030d1d 100%);
+    border: 3px double var(--gold-main);
+    border-radius: 4px;
+    padding: 6px 30px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(212, 175, 55, 0.15);
+    flex-shrink: 0;
+}
+
+.title-banner::before,
+.title-banner::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 25px;
+    height: 3px;
+    background: var(--gold-main);
+    transform: translateY(-50%);
+}
+
+.title-banner::before {
+    left: 10px;
+}
+
+.title-banner::after {
+    right: 10px;
+}
+
+.title-banner h1 {
+    font-family: var(--font-ancient);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    text-align: center;
+}
+
+/* PANELES DE LA SECCIÓN SUPERIOR (GRID) */
+.panels-grid {
+    display: grid;
+    grid-template-columns: 58fr 42fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.panel-section {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(3, 13, 29, 0.6);
+    border: 2px solid var(--border-blue);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Pestañas de Títulos de Paneles */
+.panel-tab {
+    padding: 8px 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--gold-main);
+    position: relative;
+    z-index: 2;
+}
+
+.blue-gold-tab {
+    background: linear-gradient(90deg, var(--gold-dark) 0%, #051a3d 15%, #08295c 50%, #051a3d 85%, var(--gold-dark) 100%);
+}
+
+.red-gold-tab {
+    background: linear-gradient(90deg, var(--gold-dark) 0%, #5a0410 15%, #850c1c 50%, #5a0410 85%, var(--gold-dark) 100%);
+}
+
+.panel-tab h2 {
+    font-family: var(--font-ancient);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   PANEL IZQUIERDO: CARD SCANNER & ESCÁNER 3D
+   ========================================================================== */
+.scanner-section {
+    padding-bottom: 15px;
+}
+
+/* Marco Dorado Metálico en 3D (Layered Art) */
+.scanner-3d-frame {
+    margin: 15px;
+    padding: 10px;
+    background: linear-gradient(135deg, #5c4308 0%, #aa841c 25%, #ffe89c 50%, #aa841c 75%, #423005 100%);
+    border: 3px solid var(--gold-light);
+    border-radius: 12px;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.8),
+        inset 0 0 15px rgba(0, 0, 0, 0.9);
+    position: relative;
+}
+
+/* Pantalla interna del Escáner */
+.scanner-screen {
+    background-color: #030a17;
+    border: 4px solid #140e02;
+    border-radius: 6px;
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.95);
+}
+
+/* Retícula de Escaneo (Esquinas L-Brackets) */
+.scan-reticle {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border: 3px solid var(--gold-light);
+    z-index: 10;
+    opacity: 0.7;
+    animation: blinkLight 1.5s ease-in-out infinite alternate;
+}
+
+.scan-reticle.top-left {
+    top: 15px;
+    left: 15px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.scan-reticle.top-right {
+    top: 15px;
+    right: 15px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.scan-reticle.bottom-left {
+    bottom: 15px;
+    left: 15px;
+    border-right: none;
+    border-top: none;
+}
+
+.scan-reticle.bottom-right {
+    bottom: 15px;
+    right: 15px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Línea Láser de Escaneo */
+.scan-laser-line {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #00ff88, #ffffff, #00ff88, transparent);
+    box-shadow: 0 0 15px #00ff88, 0 0 30px #00ff88;
+    z-index: 9;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Animación activa del láser */
+.scan-laser-line.scanning {
+    opacity: 1;
+    animation: laserSweeper 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Cartel de Detección de Carta en tiempo real */
+.detection-overlay {
+    position: absolute;
+    top: 25px;
+    background: rgba(3, 10, 23, 0.85);
+    border: 2px solid var(--gold-main);
+    border-radius: 4px;
+    padding: 4px 20px;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: all var(--transition-fast);
+}
+
+.detection-text {
+    font-family: var(--font-ancient);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+}
+
+/* Contenedor del Preview: Video/Webcam o Imagen */
+.preview-viewport {
+    width: 90%;
+    height: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#webcamVideo,
+.card-preview-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+    transition: all var(--transition-normal);
+}
+
+.card-preview-image {
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.6));
+    transform: scale(0.92);
+}
+
+.card-preview-image.scan-pulsing {
+    animation: cardPulseGlow 1.1s ease-in-out infinite alternate;
+}
+
+/* Capa informativa Drag & Drop */
+.drop-message-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(3, 13, 29, 0.4);
+    color: var(--gold-light);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.scanner-screen:hover .drop-message-overlay {
+    opacity: 1;
+}
+
+.hidden-input {
+    display: none;
+}
+
+/* Indicador de Live Preview inferior */
+.live-preview-badge {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(180deg, #092042 0%, #030d1d 100%);
+    border-top: 2px solid var(--gold-main);
+    border-left: 2px solid var(--gold-main);
+    border-right: 2px solid var(--gold-main);
+    border-radius: 6px 6px 0 0;
+    padding: 3px 25px;
+    z-index: 10;
+}
+
+.live-preview-badge span {
+    font-family: var(--font-ancient);
+    font-size: 0.8rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   BOTÓN SCAN CON MANDO D-PAD
+   ========================================================================== */
+.scan-control-area {
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.btn-scan {
+    background: linear-gradient(180deg, #09224c 0%, #051633 50%, #030d1e 100%);
+    border: 3px solid var(--gold-main);
+    border-radius: 30px;
+    padding: 8px 45px 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.6),
+        inset 0 0 10px rgba(212, 175, 55, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-fast);
+}
+
+.btn-scan::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: skewX(-30deg);
+    transition: 0.75s;
+}
+
+.btn-scan:hover::after {
+    left: 120%;
+}
+
+.btn-scan:hover {
+    transform: translateY(-2px) scale(1.03);
+    border-color: var(--gold-light);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.8),
+        0 0 15px rgba(212, 175, 55, 0.4),
+        inset 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.btn-scan:active {
+    transform: translateY(1px);
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.8),
+        inset 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+.btn-scan .btn-text {
+    font-family: var(--font-ancient);
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Cruceta D-Pad del mando */
+.dpad-icon {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    display: inline-block;
+}
+
+.dpad-icon span {
+    background-color: var(--gold-main);
+    position: absolute;
+    border: 1px solid var(--gold-dark);
+}
+
+.dpad-center {
+    width: 10px;
+    height: 10px;
+    top: 11px;
+    left: 11px;
+    z-index: 2;
+    border-radius: 2px;
+}
+
+.dpad-up {
+    width: 10px;
+    height: 12px;
+    top: 0;
+    left: 11px;
+    border-radius: 3px 3px 0 0;
+}
+
+.dpad-down {
+    width: 10px;
+    height: 12px;
+    bottom: 0;
+    left: 11px;
+    border-radius: 0 0 3px 3px;
+}
+
+.dpad-left {
+    width: 12px;
+    height: 10px;
+    top: 11px;
+    left: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.dpad-right {
+    width: 12px;
+    height: 10px;
+    top: 11px;
+    right: 0;
+    border-radius: 0 3px 3px 0;
+}
+
+.btn-scan:hover .dpad-icon span {
+    background-color: var(--gold-light);
+    box-shadow: 0 0 4px var(--gold-light);
+}
+
+/* ==========================================================================
+   PANEL DERECHO: MODEL ANALYSIS
+   ========================================================================== */
+.analysis-panel-body {
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+}
+
+/* Indicador de Estado del Modelo */
+.model-status-indicator {
+    background-color: rgba(3, 10, 23, 0.7);
+    border: 1px solid var(--border-blue);
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.status-dot.green {
+    color: #00ff88;
+    background-color: #00ff88;
+}
+
+.status-dot.orange {
+    color: #ffbb00;
+    background-color: #ffbb00;
+}
+
+.status-dot.red {
+    color: #ff3b30;
+    background-color: #ff3b30;
+}
+
+.status-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.5px;
+}
+
+/* Lista de Predicciones y Barras Neón */
+.predictions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.prediction-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.prediction-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2px;
+}
+
+.prediction-label {
+    font-family: var(--font-ancient);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.prediction-pct {
+    font-family: var(--font-modern);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* Clases de colores para las etiquetas */
+.class-trap {
+    color: var(--color-trap);
+    text-shadow: 0 0 1px var(--color-trap-glow);
+}
+
+.class-spell {
+    color: var(--color-spell);
+    text-shadow: 0 0 1px var(--color-spell-glow);
+}
+
+.class-normal {
+    color: var(--color-normal);
+    text-shadow: 0 0 1px var(--color-normal-glow);
+}
+
+.class-synchro {
+    color: var(--color-synchro);
+    text-shadow: 0 0 1px var(--color-synchro-glow);
+}
+
+.class-xyz {
+    color: #c0c0c0;
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.class-fusion {
+    color: var(--color-fusion);
+    text-shadow: 0 0 1px var(--color-fusion-glow);
+}
+
+.class-link {
+    color: var(--color-link);
+    text-shadow: 0 0 1px var(--color-link-glow);
+}
+
+/* Contenedores de las barras de progreso */
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background-color: #030a17;
+    border: 1px solid var(--border-blue);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 6px;
+    transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 8px currentColor;
+    position: relative;
+}
+
+/* Colores de las Barras Neón */
+.bar-trap {
+    background: linear-gradient(90deg, #b20059, var(--color-trap));
+    color: var(--color-trap);
+}
+
+.bar-spell {
+    background: linear-gradient(90deg, #008f4c, var(--color-spell));
+    color: var(--color-spell);
+}
+
+.bar-normal {
+    background: linear-gradient(90deg, #b38f00, var(--color-normal));
+    color: var(--color-normal);
+}
+
+.bar-synchro {
+    background: linear-gradient(90deg, #b8cbdc, var(--color-synchro));
+    color: var(--color-synchro);
+}
+
+.bar-xyz {
+    background: linear-gradient(90deg, #111111, #333333);
+    color: #c0c0c0;
+    border: 1px solid #777777;
+}
+
+.bar-fusion {
+    background: linear-gradient(90deg, #6c00a8, var(--color-fusion));
+    color: var(--color-fusion);
+}
+
+.bar-link {
+    background: linear-gradient(90deg, #004ba8, var(--color-link));
+    color: var(--color-link);
+}
+
+/* Selector rápido de cartas */
+.quick-selector-container {
+    border-top: 1px solid var(--border-blue);
+    padding-top: 15px;
+    margin-top: 5px;
+}
+
+.selector-title {
+    font-family: var(--font-ancient);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.quick-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.btn-quick-card {
+    background: rgba(3, 13, 29, 0.8);
+    border: 1px solid var(--border-blue);
+    border-radius: 4px;
+    padding: 6px 3px;
+    font-family: var(--font-modern);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.btn-quick-card:hover {
+    border-color: var(--gold-main);
+    color: #ffffff;
+    background-color: rgba(9, 32, 66, 0.9);
+}
+
+.btn-quick-card.active {
+    background: linear-gradient(180deg, #092042 0%, #030d1d 100%);
+    border: 1.5px solid var(--gold-main);
+    color: var(--gold-light);
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.3);
+}
+
+/* ==========================================================================
+   PANEL INFERIOR: CARD EXPLANATION (PARCHMENT BOX)
+   ========================================================================== */
+.explanation-section {
+    margin-top: 5px;
+}
+
+.blue-gold-tab-center {
+    background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 20%, #08295c 50%, var(--gold-dark) 80%, transparent 100%);
+    border-bottom: 2px solid var(--gold-main);
+    padding: 8px 20px;
+    text-align: center;
+}
+
+.blue-gold-tab-center h2 {
+    font-family: var(--font-ancient);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.explanation-box-wrapper {
+    display: grid;
+    grid-template-columns: 8fr 2fr;
+    gap: 20px;
+    padding: 15px 20px;
+    align-items: stretch;
+}
+
+/* Pergamino Beige */
+.parchment-box {
+    background: var(--parchment-bg);
+    border: 3px solid var(--parchment-border);
+    border-radius: 8px;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        inset 0 0 20px rgba(139, 104, 38, 0.25);
+    padding: 15px 25px;
+    position: relative;
+}
+
+/* Adornos dorados en las esquinas */
+.corner-ornament {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--parchment-border);
+    border-radius: 2px;
+}
+
+.corner-ornament::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--gold-main);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.corner-ornament.top-l {
+    top: 6px;
+    left: 6px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner-ornament.top-r {
+    top: 6px;
+    right: 6px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner-ornament.bottom-l {
+    bottom: 6px;
+    left: 6px;
+    border-right: none;
+    border-top: none;
+}
+
+.corner-ornament.bottom-r {
+    bottom: 6px;
+    right: 6px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Contenido del pergamino */
+.parchment-content {
+    color: var(--parchment-text);
+}
+
+.detected-title {
+    font-family: var(--font-ancient);
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    border-bottom: 1.5px solid rgba(139, 104, 38, 0.3);
+    padding-bottom: 4px;
+}
+
+.detected-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* Sidebar de Botones de Control */
+.explanation-controls-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.btn-control {
+    background: linear-gradient(180deg, #092042 0%, #030d1d 100%);
+    border: 2px solid var(--gold-main);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: var(--font-ancient);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: all var(--transition-fast);
+    text-align: center;
+}
+
+.btn-control:hover {
+    border-color: var(--gold-light);
+    transform: scale(1.03);
+    box-shadow: 0 5px 12px rgba(212, 175, 55, 0.25);
+    background: linear-gradient(180deg, #0c2b59 0%, #051530 100%);
+}
+
+.btn-control:active {
+    transform: scale(0.98);
+}
+
+/* Emblema decorativo del Milenio en la parte inferior */
+.decorative-emblem {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 5px;
+    filter: drop-shadow(0 2px 4px rgba(212, 175, 55, 0.3));
+    height: 35px;
+}
+
+.emblem-svg {
+    width: 32px;
+    height: 32px;
+    animation: pulseGlow 4s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   VENTANAS MODALES (SETTINGS & ABOUT)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(1, 6, 15, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity var(--transition-normal);
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-card {
+    background-color: var(--bg-card);
+    border: 3px solid var(--gold-main);
+    border-radius: 10px;
+    width: 90%;
+    max-width: 550px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.2);
+    overflow: hidden;
+    transform: scale(1);
+    transition: transform var(--transition-normal);
+}
+
+.modal-overlay.hidden .modal-card {
+    transform: scale(0.9);
+}
+
+.modal-header {
+    background: linear-gradient(180deg, #092042 0%, #030d1d 100%);
+    border-bottom: 2px solid var(--gold-main);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-family: var(--font-ancient);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.btn-close:hover {
+    color: #ffffff;
+}
+
+.modal-body {
+    padding: 25px 20px;
+}
+
+.modal-desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+}
+
+/* Campos de Formulario */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-family: var(--font-ancient);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+}
+
+.form-group input[type="url"] {
+    background-color: var(--bg-deep);
+    border: 1.5px solid var(--border-blue);
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: #ffffff;
+    font-family: var(--font-modern);
+    font-size: 0.9rem;
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.form-group input[type="url"]:focus {
+    border-color: var(--gold-main);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+.form-help {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+}
+
+/* Botones de acción modal */
+.modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.btn-action-primary,
+.btn-action-secondary {
+    padding: 10px 15px;
+    font-family: var(--font-ancient);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: center;
+}
+
+.btn-action-primary {
+    background: var(--gold-metallic);
+    border: 2px solid var(--gold-light);
+    color: var(--parchment-text);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-action-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-action-secondary {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.btn-action-secondary:hover {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Estado de carga del modelo */
+.model-loading-log {
+    margin-top: 20px;
+    border-top: 1px dashed var(--border-blue);
+    padding-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.loading-status-text {
+    font-size: 0.82rem;
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    border-top-color: var(--gold-main);
+    border-radius: 50%;
+    animation: spinCircle 0.8s linear infinite;
+}
+
+/* Formato de texto para el modal About */
+.text-layout h3 {
+    font-family: var(--font-ancient);
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    margin: 18px 0 8px 0;
+    letter-spacing: 1px;
+}
+
+.text-layout p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+}
+
+.text-layout ol {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.text-layout li {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 6px;
+}
+
+.modal-footer-credit {
+    margin-top: 25px !important;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-blue);
+    font-style: italic;
+    font-size: 0.8rem !important;
+    text-align: center;
+    color: var(--gold-main) !important;
+}
+
+/* ==========================================================================
+   ANIMACIONES KEYFRAMES
+   ========================================================================== */
+@keyframes textPulse {
+    0% {
+        filter: drop-shadow(0 0 1px #e31b23) drop-shadow(0 0 2px var(--gold-main));
+    }
+
+    100% {
+        filter: drop-shadow(0 0 10px #e31b23) drop-shadow(0 0 8px var(--gold-light));
+    }
+}
+
+@keyframes pulseGlow {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+    }
+
+    100% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.95));
+    }
+}
+
+@keyframes blinkLight {
+    0% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 0.95;
+    }
+}
+
+@keyframes cardPulseGlow {
+    0% {
+        filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.4));
+        transform: scale(0.92);
+    }
+
+    100% {
+        filter: drop-shadow(0 0 22px rgba(0, 255, 136, 0.9));
+        transform: scale(0.94);
+    }
+}
+
+@keyframes laserSweeper {
+    0% {
+        top: 5%;
+    }
+
+    50% {
+        top: 92%;
+    }
+
+    100% {
+        top: 5%;
+    }
+}
+
+@keyframes spinCircle {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Helper para esconder elementos */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD Y ADAPTABILIDAD A PANTALLAS
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .hieroglyph-sidebar {
+        width: 65px;
+        padding: 10px 0;
+    }
+
+    .hieroglyph-svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .panels-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .scanner-screen {
+        height: 340px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hieroglyph-sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 10px 15px;
+    }
+
+    .logo-wrapper {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .yugioh-official-logo {
+        position: relative;
+        left: 0;
+        top: 0;
+        transform: none;
+        margin-bottom: 5px;
+    }
+
+    .yugioh-logo-svg {
+        width: 130px;
+        height: 44px;
+    }
+
+    .title-banner h1 {
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+    }
+
+    .explanation-box-wrapper {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .explanation-controls-sidebar {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .btn-control {
+        flex: 1;
+        font-size: 0.75rem;
+    }
+
+    .decorative-emblem {
+        display: none;
+    }
+
+    .quick-cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================================
+   AGREGADO: ARTÍCULOS DEL MILENIO - TAMÁNO COMPACTO Y ELEGANTE
+   ========================================================================== */
+
+/* Ajuste perfecto para las barras laterales existentes */
+.hieroglyph-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    /* Distribución limpia y proporcional */
+    align-items: center !important;
+    background-color: #010610 !important;
+    box-shadow: inset 0 0 25px rgba(212, 175, 55, 0.15) !important;
+    box-sizing: border-box !important;
+    padding: 30px 0 !important;
+}
+
+/* SÍMBOLOS CON TAMAÑO EQUILIBRADO (NO ARRUINAN LA INTERFAZ) */
+.millennium-symbol {
+    width: 48px !important;
+    /* Tamaño fino, compacto y estilizado */
+    height: 48px !important;
+    /* Proporcional para que no sature */
+    margin: 15px 0 !important;
+    /* Espaciado elegante */
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+
+    /* Filtro de oro antiguo con un brillo sutil que no encandila */
+    filter: sepia(100%) saturate(500%) brightness(115%) hue-rotate(4deg) drop-shadow(0 0 6px rgba(212, 175, 55, 0.5)) !important;
+
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.3s ease !important;
+    cursor: pointer !important;
+}
+
+/* Efecto hover fino y responsivo */
+.millennium-symbol:hover {
+    transform: scale(1.12) !important;
+    /* Apenas un pequeño realce místico */
+    filter: sepia(100%) saturate(800%) brightness(135%) hue-rotate(8deg) drop-shadow(0 0 12px rgba(255, 232, 156, 0.8)) !important;
+}
+
+/* ENLACES VECTORIALES LIMPIOS PARA CADA ARTÍCULO DEL MILENIO */
+.item-puzzle {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 95,85 5,85" fill="%23d4af37" stroke="%23ffe89c" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="55" r="14" fill="none" stroke="%23ffe89c" stroke-width="4"/><circle cx="50" cy="55" r="6" fill="%238a6f27"/></svg>') !important;
+}
+
+.item-eye {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,50 C25,15 75,15 90,50 C75,85 25,85 10,50 Z" fill="none" stroke="%23d4af37" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="20" fill="none" stroke="%23ffe89c" stroke-width="4"/><circle cx="50" cy="50" r="10" fill="%238a6f27"/><path d="M25,25 L35,33 M50,12 L50,22 M75,25 L65,33" stroke="%23d4af37" stroke-width="4" stroke-linecap="round"/></svg>') !important;
+}
+
+.item-ring {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="%23d4af37" stroke-width="6"/><circle cx="50" cy="50" r="16" fill="none" stroke="%23ffe89c" stroke-width="4"/><path d="M50,12 L50,4 M12,50 L4,50 M50,88 L50,96 M88,50 L96,50" stroke="%23ffe89c" stroke-width="4" stroke-linecap="round"/></svg>') !important;
+}
+
+.item-key {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="25" r="18" fill="none" stroke="%23d4af37" stroke-width="5"/><line x1="50" y1="43" x2="50" y2="95" stroke="%23d4af37" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="65" x2="70" y2="65" stroke="%23ffe89c" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="80" x2="70" y2="80" stroke="%23ffe89c" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="25" r="6" fill="%23ffe89c"/></svg>') !important;
+}
+
+.item-scale {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="15" y1="25" x2="85" y2="25" stroke="%23d4af37" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="15" x2="50" y2="90" stroke="%23d4af37" stroke-width="6"/><line x1="25" y1="25" x2="25" y2="65" stroke="%23ffe89c" stroke-width="3"/><line x1="75" y1="25" x2="75" y2="65" stroke="%23ffe89c" stroke-width="3"/><path d="M10,65 L40,65 L25,85 Z" fill="none" stroke="%23d4af37" stroke-width="3"/><path d="M60,65 L90,65 L75,85 Z" fill="none" stroke="%23d4af37" stroke-width="3"/></svg>') !important;
+}
+
+.item-rod {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="50" y1="95" x2="50" y2="25" stroke="%23d4af37" stroke-width="7" stroke-linecap="round"/><path d="M25,25 C25,5 75,5 75,25 C75,35 50,55 50,55 C50,55 25,35 25,25 Z" fill="none" stroke="%23ffe89c" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="25" r="8" fill="%23d4af37"/></svg>') !important;
+}
+
+.item-necklace {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M15,20 Q50,65 85,20" fill="none" stroke="%23d4af37" stroke-width="6" stroke-linecap="round"/><rect x="40" y="45" width="20" height="30" rx="4" fill="%23ffe89c" stroke="%23d4af37" stroke-width="3"/><circle cx="50" cy="60" r="4" fill="%238a6f27"/></svg>') !important;
+}
+
+.item-puzzle-small {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,15 90,80 10,80" fill="none" stroke="%23d4af37" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="60" r="10" fill="none" stroke="%23ffe89c" stroke-width="3"/></svg>') !important;
+}

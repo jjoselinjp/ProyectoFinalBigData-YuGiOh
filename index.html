@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yu-Gi-Oh! AI Duel Disk - Millennium Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div class="hieroglyph-sidebar left-sidebar" id="leftHieroglyphs">
+            <div class="millennium-symbol item-puzzle" title="Rompecabezas del Milenio"></div>
+            <div class="millennium-symbol item-eye" title="Ojo del Milenio"></div>
+            <div class="millennium-symbol item-ring" title="Anillo del Milenio"></div>
+            <div class="millennium-symbol item-key" title="Llave del Milenio"></div>
+        </div>
+
+        <main class="main-content">
+
+            <header class="app-header">
+                <div class="logo-wrapper">
+                    <div class="yugioh-official-logo left-logo">
+                        <svg class="yugioh-logo-svg" viewBox="0 0 380 130" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="silverGradClean" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="30%" stop-color="#d0d0d0" />
+                                    <stop offset="60%" stop-color="#888" />
+                                    <stop offset="100%" stop-color="#bbb" />
+                                </linearGradient>
+                                <linearGradient id="goldOutlineClean" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffe89c" />
+                                    <stop offset="100%" stop-color="#a07010" />
+                                </linearGradient>
+                            </defs>
+                            <text x="190" y="90" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif"
+                                font-size="72" font-weight="900" letter-spacing="-1" stroke="#000000" stroke-width="12"
+                                stroke-linejoin="round" fill="#000000" paint-order="stroke">Yu-Gi-Oh!</text>
+                            <text x="190" y="90" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif"
+                                font-size="72" font-weight="900" letter-spacing="-1" stroke="url(#goldOutlineClean)"
+                                stroke-width="6" stroke-linejoin="round" fill="none"
+                                paint-order="stroke">Yu-Gi-Oh!</text>
+                            <text x="190" y="90" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif"
+                                font-size="72" font-weight="900" letter-spacing="-1"
+                                fill="url(#silverGradClean)">Yu-Gi-Oh!</text>
+                            <polygon points="110,35 115,28 120,35 115,42" fill="#ffffff" opacity="0.9" />
+                        </svg>
+                    </div>
+
+                    <div class="header-center">
+                        <div class="title-banner">
+                            <h1>CARD RECOGNIZER</h1>
+                        </div>
+                        <div class="millennium-eye-container">
+                            <svg class="millennium-eye-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M50,15 C20,15 5,42 5,50 C5,58 20,85 50,85 C80,85 95,58 95,50 C95,42 80,15 50,15 Z"
+                                    fill="url(#goldGradientEye)" />
+                                <circle cx="50" cy="50" r="18" fill="url(#goldGradientEye)" />
+                                <circle cx="50" cy="50" r="10" fill="#030c1b" />
+                                <defs>
+                                    <linearGradient id="goldGradientEye" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffe89c" />
+                                        <stop offset="50%" stop-color="#d4af37" />
+                                        <stop offset="100%" stop-color="#8a6f27" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="yugioh-official-logo right-logo">
+                        <svg class="yugioh-logo-svg" viewBox="0 0 380 130" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="silverGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="30%" stop-color="#d0d0d0" />
+                                    <stop offset="60%" stop-color="#888" />
+                                    <stop offset="100%" stop-color="#bbb" />
+                                </linearGradient>
+                                <linearGradient id="goldOutline2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffe89c" />
+                                    <stop offset="100%" stop-color="#a07010" />
+                                </linearGradient>
+                            </defs>
+                            <text x="190" y="90" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif"
+                                font-size="72" font-weight="900" letter-spacing="-1" stroke="#000000" stroke-width="12"
+                                stroke-linejoin="round" fill="#000000" paint-order="stroke">Yu-Gi-Oh!</text>
+                            <text x="190" y="90" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif"
+                                font-size="72" font-weight="900" letter-spacing="-1" stroke="url(#goldOutline2)"
+                                stroke-width="6" stroke-linejoin="round" fill="none"
+                                paint-order="stroke">Yu-Gi-Oh!</text>
+                            <text x="190" y="90" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif"
+                                font-size="72" font-weight="900" letter-spacing="-1"
+                                fill="url(#silverGrad2)">Yu-Gi-Oh!</text>
+                            <polygon points="110,35 115,28 120,35 115,42" fill="#ffffff" opacity="0.9" />
+                        </svg>
+                    </div>
+                </div>
+            </header>
+
+            <div class="panels-grid">
+
+                <section class="panel-section scanner-section">
+                    <div class="panel-tab blue-gold-tab">
+                        <h2>CARD SCANNER</h2>
+                    </div>
+
+                    <div class="scanner-3d-frame">
+                        <div class="scanner-screen" id="dropZone">
+                            <div class="scan-reticle top-left"></div>
+                            <div class="scan-reticle top-right"></div>
+                            <div class="scan-reticle bottom-left"></div>
+                            <div class="scan-reticle bottom-right"></div>
+                            <div class="scan-laser-line" id="laserLine"></div>
+
+                            <div class="preview-viewport">
+                                <video id="webcamVideo" autoplay playsinline muted></video>
+                                <img id="selectedCardImg"
+                                    src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23051227'/><path d='M30,50 L70,50 M50,30 L50,70' stroke='%23d4af37' stroke-width='2'/></svg>"
+                                    alt="Carta Seleccionada" class="card-preview-image" style="display: none;">
+
+                                <div class="drop-message-overlay" id="dropMsg">
+                                    <p>Arrastra una carta aquí o haz clic para subir</p>
+                                    <input type="file" id="fileInput" accept="image/*" style="display:none;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scan-control-area">
+                        <button class="btn-scan" id="btnScan">
+                            <span class="btn-text">SCAN</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="panel-section analysis-section">
+                    <div class="panel-tab red-gold-tab">
+                        <h2>MODEL ANALYSIS</h2>
+                    </div>
+
+                    <div class="analysis-panel-body">
+                        <div class="model-status-indicator">
+                            <span class="status-dot green"></span>
+                            <span class="status-text" id="modelStatusText">Modelo IA Activo (En Vivo)</span>
+                        </div>
+
+                        <div class="predictions-list" id="predictionsList">
+                            <div class="prediction-row" data-class="Trap Card">
+                                <div class="prediction-info">
+                                    <span class="prediction-label class-trap">Trap Card</span>
+                                    <span class="prediction-pct class-trap">0%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bar-trap" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="prediction-row" data-class="Spell Card">
+                                <div class="prediction-info">
+                                    <span class="prediction-label class-spell">Spell Card</span>
+                                    <span class="prediction-pct class-spell">0%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bar-spell" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="prediction-row" data-class="Normal Monster">
+                                <div class="prediction-info">
+                                    <span class="prediction-label class-normal">Normal Monster</span>
+                                    <span class="prediction-pct class-normal">0%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bar-normal" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="prediction-row" data-class="Synchro Monster">
+                                <div class="prediction-info">
+                                    <span class="prediction-label class-synchro">Synchro Monster</span>
+                                    <span class="prediction-pct class-synchro">0%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bar-synchro" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="prediction-row" data-class="XYZ Monster">
+                                <div class="prediction-info">
+                                    <span class="prediction-label class-xyz">XYZ Monster</span>
+                                    <span class="prediction-pct class-xyz">0%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bar-xyz" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="prediction-row" data-class="Fusion Monster">
+                                <div class="prediction-info">
+                                    <span class="prediction-label class-fusion">Fusion Monster</span>
+                                    <span class="prediction-pct class-fusion">0%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bar-fusion" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="prediction-row" data-class="Link Monster">
+                                <div class="prediction-info">
+                                    <span class="prediction-label class-link">Link Monster</span>
+                                    <span class="prediction-pct class-link">0%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar bar-link" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="panel-section explanation-section">
+                <div class="panel-tab blue-gold-tab-center">
+                    <h2>CARD EXPLANATION</h2>
+                </div>
+                <div class="explanation-box-wrapper">
+                    <div class="parchment-box">
+                        <div class="parchment-content">
+                            <h3 class="detected-title" id="explanationTitle">ESPERANDO ESCANEO...</h3>
+                            <p class="detected-text" id="explanationBody">
+                                Coloca una carta frente a la cámara web o arrastra un archivo para procesar sus firmas
+                                visuales con el clasificador neuronal de TensorFlow.js.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+
+        <div class="hieroglyph-sidebar right-sidebar" id="rightHieroglyphs">
+            <div class="millennium-symbol item-scale" title="Balanza del Milenio"></div>
+            <div class="millennium-symbol item-rod" title="Cetro del Milenio"></div>
+            <div class="millennium-symbol item-necklace" title="Collar del Milenio"></div>
+            <div class="millennium-symbol item-puzzle-small" title="Rompecabezas Mini"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
